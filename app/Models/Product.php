@@ -67,4 +67,15 @@ class Product extends Model
     {
         return $this->hasOne(Productcolor::class, 'product_id');
     }
+
+    public function campaigns()
+{
+    return $this->belongsToMany(
+        Campaign::class,
+        'campaign_product',
+        'product_id',
+        'campaign_id'
+    );
+}
+
 }

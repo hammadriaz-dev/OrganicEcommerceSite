@@ -368,7 +368,7 @@ $hitdealsbaner = Banner::where(['status' => 1, 'category_id' => 9])
 
 
     public function details($slug)
-    {
+ {
         $details = Product::where(['slug' => $slug, 'status' => 1])
             ->with('image', 'images', 'category', 'subcategory', 'childcategory')
             ->firstOrFail();
@@ -386,7 +386,17 @@ $hitdealsbaner = Banner::where(['status' => 1, 'category_id' => 9])
             ->with('size')
             ->get();
 
-        return view('frontEnd.layouts.pages.details', compact('details', 'products', 'shippingcharge', 'productcolors', 'productsizes', 'reviews'));
+
+       $campaign = $details->campaigns()
+                    ->where('status', 1)
+                    ->where('deadline', '>', now())
+                    ->orderBy('deadline')
+                    ->first();
+
+        // dd($campaign);
+
+
+        return view('frontEnd.layouts.pages.details', compact('details', 'products', 'shippingcharge', 'productcolors', 'productsizes', 'reviews', 'campaign'));
     }
     public function quickview(Request $request)
     {

@@ -111,3 +111,40 @@ ul .bzoom_small_thumbs li,
 .bzoom_thumb_image {
   height: 340px !important;
 }
+
+.offer-countdown-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.offer-text {
+    font-size: 14px;
+    margin: 0;
+    font-weight: 500;
+}
+
+.countdown-boxes {
+    display: flex;
+    gap: 6px;
+}
+
+.time-box {
+    background: #28a745;
+    color: #fff;
+    padding: 6px 8px;
+    border-radius: 6px;
+    text-align: center;
+    min-width: 38px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.time-box small {
+    font-size: 10px;
+}

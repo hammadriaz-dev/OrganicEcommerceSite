@@ -93,6 +93,32 @@
                                     <div class="product">
                                         <div class="product-cart">
                                             <p class="name">{{ $details->name }}</p>
+                                           @if($campaign)
+<div class="offer-countdown-wrapper mt-2">
+    <p class="offer-text">Offer ends in:</p>
+
+    <div class="countdown-boxes">
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>D</small>
+        </div>
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>H</small>
+        </div>
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>M</small>
+        </div>
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>S</small>
+        </div>
+    </div>
+</div>
+@endif
+
+
                                             <p class="details-price">
                                                 @if ($details->old_price)
                                                     <del>৳{{ $details->old_price }}</del>
@@ -726,5 +752,35 @@
     $(".block__pic").imagezoomsl({
         zoomrange: [3, 3]
     });
+</script>
+
+<script>
+    var deadline = "{{ $campaign->deadline }}";
+
+var x = setInterval(function () {
+
+    var now = new Date().getTime();
+    var end = new Date(deadline).getTime();
+    var distance = end - now;
+
+    if (distance < 0) {
+        clearInterval(x);
+        return;
+    }
+
+    document.getElementById("days").innerHTML =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").innerHTML =
+        Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("minutes").innerHTML =
+        Math.floor((distance / (1000 * 60)) % 60);
+
+    document.getElementById("seconds").innerHTML =
+        Math.floor((distance / 1000) % 60);
+
+}, 1000);
+
 </script>
 @endpush
